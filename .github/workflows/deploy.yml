@@ -37,6 +37,8 @@ jobs:
         run: npm test
 
       - name: Build production bundle
+        env:
+          VITE_BASE_PATH: /KKT/
         run: npm run build
 
       - name: Setup Pages

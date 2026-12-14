@@ -31,3 +31,10 @@ createRoot(rootEl).render(
     <App deps={deps} themeController={themeController} />
   </StrictMode>,
 );
+
+// Register lightweight offline shell service worker in production for instant low-bandwidth reloads
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    void navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {});
+  });
+}

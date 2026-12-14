@@ -3,9 +3,9 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import path from 'node:path';
 
-export default defineConfig(({ command }) => ({
-  // Serve cleanly under GitHub Pages (/KKT/) in production while keeping / in local dev
-  base: command === 'build' ? '/KKT/' : '/',
+export default defineConfig({
+  // Defaults to root '/' for Cloudflare Workers/Pages & Vercel; set VITE_BASE_PATH='/KKT/' for subpath hosting
+  base: process.env.VITE_BASE_PATH || '/',
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
@@ -20,4 +20,4 @@ export default defineConfig(({ command }) => ({
     target: 'es2022',
     sourcemap: false,
   },
-}));
+});

@@ -36,7 +36,7 @@ src/
 ├── domain/          # Pure, zero-dependency ANSI layouts, key normalization, diagnostic engine, and report formatters
 ├── application/     # Ports (Clock, Audio, FileDownload, ThemeController) and React session orchestration hook
 ├── infrastructure/  # Browser adapters (Web Audio synthesizer, key/blur listener, Blob exporter, color-scheme sync)
-└── presentation/    # Dual Studio Hardware React 19 + Tailwind CSS v4 + Motion UI components
+└── presentation/    # Dual Studio Hardware React 19 + Tailwind CSS v4 UI components
 ```
 
 ## Development

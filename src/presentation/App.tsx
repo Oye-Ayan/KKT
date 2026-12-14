@@ -1,4 +1,3 @@
-import { MotionConfig } from 'motion/react';
 import { useCallback, useEffect, useState } from 'react';
 import type { ResolvedTheme, ThemeControllerPort } from '../application/ports';
 import {
@@ -33,8 +32,7 @@ export function App({ deps, themeController }: AppProps) {
   const isLatestHeld = latestEvent ? vm.session.activeKeys.has(latestEvent.code) : false;
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="relative flex min-h-[100dvh] flex-col">
+    <div className="relative flex min-h-[100dvh] flex-col">
         <div className="studio-grid-bg" aria-hidden="true" />
 
         <a
@@ -106,6 +104,5 @@ export function App({ deps, themeController }: AppProps) {
 
         <FooterBar />
       </div>
-    </MotionConfig>
   );
 }

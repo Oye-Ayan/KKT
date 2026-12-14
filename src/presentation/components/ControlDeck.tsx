@@ -1,5 +1,4 @@
 import { ArrowCounterClockwiseIcon, DownloadSimpleIcon } from '@phosphor-icons/react';
-import { motion } from 'motion/react';
 import type { ReportFormat } from '../../domain/diagnostics/types';
 import { KEYBOARD_LAYOUTS, LAYOUT_ORDER } from '../../domain/keyboard/layouts';
 import type { KeyboardLayoutId, OsLegendMode } from '../../domain/keyboard/types';
@@ -14,7 +13,7 @@ interface ControlDeckProps {
   readonly onExport: (format: ReportFormat) => void;
 }
 
-const SPRING_PILL = { type: 'spring' as const, stiffness: 420, damping: 34 };
+const OS_OPTIONS: readonly OsLegendMode[] = ['windows', 'mac'];
 
 export function ControlDeck({
   layoutId,
@@ -25,6 +24,9 @@ export function ControlDeck({
   onReset,
   onExport,
 }: ControlDeckProps) {
+  const activeLayoutIndex = Math.max(0, LAYOUT_ORDER.indexOf(layoutId));
+  const activeOsIndex = Math.max(0, OS_OPTIONS.indexOf(osMode));
+
   return (
     <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
       {/* Concise instrument identity */}
@@ -39,16 +41,27 @@ export function ControlDeck({
 
       {/* Hardware segmented switches & bench actions */}
       <div className="flex flex-wrap items-center gap-2">
-        {/* Form Factor Segmented Control */}
+        {/* Form Factor Segmented Control with GPU-accelerated pure-CSS sliding pill */}
         <div
           role="group"
           aria-label="Keyboard form factor"
-          className="inline-flex items-center rounded-lg border p-1"
+          className="relative grid grid-cols-4 items-center rounded-lg border p-1"
           style={{
             backgroundColor: 'var(--bg-recessed)',
             borderColor: 'var(--border-subtle)',
           }}
         >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-1 left-1 rounded-md border transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={{
+              width: 'calc((100% - 0.5rem) / 4)',
+              transform: `translateX(${activeLayoutIndex * 100}%)`,
+              backgroundColor: 'var(--bg-elevated)',
+              borderColor: 'var(--border-strong)',
+              boxShadow: '0 1px 2px rgba(0, 0, 0, 0.06)',
+            }}
+          />
           {LAYOUT_ORDER.map((id) => {
             const spec = KEYBOARD_LAYOUTS[id];
             const selected = id === layoutId;
@@ -62,39 +75,39 @@ export function ControlDeck({
                 }}
                 aria-pressed={selected}
                 aria-label={`${spec.name} layout`}
-                className="relative cursor-pointer rounded-md px-2.5 py-1.5 text-[12px] font-medium whitespace-nowrap transition-colors"
+                className="relative z-10 cursor-pointer rounded-md px-3 py-1.5 text-center font-mono text-[12px] font-medium whitespace-nowrap transition-colors duration-150 active:scale-[0.97]"
                 style={{
                   color: selected ? 'var(--ink-primary)' : 'var(--ink-secondary)',
                 }}
               >
-                {selected && (
-                  <motion.span
-                    layoutId="layout-pill"
-                    transition={SPRING_PILL}
-                    className="absolute inset-0 rounded-md border"
-                    style={{
-                      backgroundColor: 'var(--bg-elevated)',
-                      borderColor: 'var(--border-strong)',
-                    }}
-                  />
-                )}
-                <span className="relative z-10 font-mono">{spec.shortName}</span>
+                {spec.shortName}
               </button>
             );
           })}
         </div>
 
-        {/* OS Legend Switcher */}
+        {/* OS Legend Switcher with GPU-accelerated pure-CSS sliding pill */}
         <div
           role="group"
           aria-label="Operating system key legends"
-          className="inline-flex items-center rounded-lg border p-1"
+          className="relative grid grid-cols-2 items-center rounded-lg border p-1"
           style={{
             backgroundColor: 'var(--bg-recessed)',
             borderColor: 'var(--border-subtle)',
           }}
         >
-          {(['windows', 'mac'] as const).map((mode) => {
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-1 left-1 rounded-md border transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={{
+              width: 'calc((100% - 0.5rem) / 2)',
+              transform: `translateX(${activeOsIndex * 100}%)`,
+              backgroundColor: 'var(--bg-elevated)',
+              borderColor: 'var(--border-strong)',
+              boxShadow: '0 1px 2px rgba(0, 0, 0, 0.06)',
+            }}
+          />
+          {OS_OPTIONS.map((mode) => {
             const selected = mode === osMode;
             return (
               <button
@@ -105,23 +118,12 @@ export function ControlDeck({
                   if (e.detail > 0) e.currentTarget.blur();
                 }}
                 aria-pressed={selected}
-                className="relative cursor-pointer rounded-md px-2.5 py-1.5 text-[12px] font-medium whitespace-nowrap transition-colors"
+                className="relative z-10 cursor-pointer rounded-md px-3 py-1.5 text-center text-[12px] font-medium whitespace-nowrap transition-colors duration-150 active:scale-[0.97]"
                 style={{
                   color: selected ? 'var(--ink-primary)' : 'var(--ink-secondary)',
                 }}
               >
-                {selected && (
-                  <motion.span
-                    layoutId="os-pill"
-                    transition={SPRING_PILL}
-                    className="absolute inset-0 rounded-md border"
-                    style={{
-                      backgroundColor: 'var(--bg-elevated)',
-                      borderColor: 'var(--border-strong)',
-                    }}
-                  />
-                )}
-                <span className="relative z-10">{mode === 'windows' ? 'Win' : 'Mac'}</span>
+                {mode === 'windows' ? 'Win' : 'Mac'}
               </button>
             );
           })}

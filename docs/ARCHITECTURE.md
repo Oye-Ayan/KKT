@@ -5,7 +5,7 @@ KKT is structured around **Clean Architecture** and **deep modules**: complex di
 ## Layer Map
 
 ```text
-presentation (React 19, Tailwind v4, Motion)
+presentation (React 19, Tailwind v4)
         │  consumes view-model
         ▼
 application (useKeyboardSession, Port interfaces)

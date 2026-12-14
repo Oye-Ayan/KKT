@@ -2,7 +2,7 @@
   "name": "KKT — Keyboard Key Tester",
   "short_name": "KKT",
   "description": "Precision client-side hardware diagnostic bench for testing keyboard switches, N-Key Rollover, hold latency, and switch chatter.",
-  "start_url": "/KKT/",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#0B0D10",
   "theme_color": "#E04D19",
