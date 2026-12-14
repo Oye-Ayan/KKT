@@ -1,0 +1,169 @@
+import { ArrowCounterClockwiseIcon, DownloadSimpleIcon } from '@phosphor-icons/react';
+import { motion } from 'motion/react';
+import type { ReportFormat } from '../../domain/diagnostics/types';
+import { KEYBOARD_LAYOUTS, LAYOUT_ORDER } from '../../domain/keyboard/layouts';
+import type { KeyboardLayoutId, OsLegendMode } from '../../domain/keyboard/types';
+
+interface ControlDeckProps {
+  readonly layoutId: KeyboardLayoutId;
+  readonly osMode: OsLegendMode;
+  readonly hasEvents: boolean;
+  readonly onSelectLayout: (id: KeyboardLayoutId) => void;
+  readonly onSelectOsMode: (mode: OsLegendMode) => void;
+  readonly onReset: () => void;
+  readonly onExport: (format: ReportFormat) => void;
+}
+
+const SPRING_PILL = { type: 'spring' as const, stiffness: 420, damping: 34 };
+
+export function ControlDeck({
+  layoutId,
+  osMode,
+  hasEvents,
+  onSelectLayout,
+  onSelectOsMode,
+  onReset,
+  onExport,
+}: ControlDeckProps) {
+  return (
+    <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+      {/* Concise instrument identity */}
+      <div className="space-y-1">
+        <h1 className="text-[clamp(1.5rem,1.1rem+1.4vw,2.15rem)] font-semibold leading-[1.1] tracking-[-0.035em] text-[var(--ink-primary)]">
+          Hardware Switch Bench
+        </h1>
+        <p className="max-w-[54ch] text-[14px] leading-relaxed text-[var(--ink-secondary)]">
+          Press any physical key to verify switch registration, rollover, hold latency, and bounce chatter.
+        </p>
+      </div>
+
+      {/* Hardware segmented switches & bench actions */}
+      <div className="flex flex-wrap items-center gap-2">
+        {/* Form Factor Segmented Control */}
+        <div
+          role="group"
+          aria-label="Keyboard form factor"
+          className="inline-flex items-center rounded-lg border p-1"
+          style={{
+            backgroundColor: 'var(--bg-recessed)',
+            borderColor: 'var(--border-subtle)',
+          }}
+        >
+          {LAYOUT_ORDER.map((id) => {
+            const spec = KEYBOARD_LAYOUTS[id];
+            const selected = id === layoutId;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={(e) => {
+                  onSelectLayout(id);
+                  if (e.detail > 0) e.currentTarget.blur();
+                }}
+                aria-pressed={selected}
+                aria-label={`${spec.name} layout`}
+                className="relative cursor-pointer rounded-md px-2.5 py-1.5 text-[12px] font-medium whitespace-nowrap transition-colors"
+                style={{
+                  color: selected ? 'var(--ink-primary)' : 'var(--ink-secondary)',
+                }}
+              >
+                {selected && (
+                  <motion.span
+                    layoutId="layout-pill"
+                    transition={SPRING_PILL}
+                    className="absolute inset-0 rounded-md border"
+                    style={{
+                      backgroundColor: 'var(--bg-elevated)',
+                      borderColor: 'var(--border-strong)',
+                    }}
+                  />
+                )}
+                <span className="relative z-10 font-mono">{spec.shortName}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* OS Legend Switcher */}
+        <div
+          role="group"
+          aria-label="Operating system key legends"
+          className="inline-flex items-center rounded-lg border p-1"
+          style={{
+            backgroundColor: 'var(--bg-recessed)',
+            borderColor: 'var(--border-subtle)',
+          }}
+        >
+          {(['windows', 'mac'] as const).map((mode) => {
+            const selected = mode === osMode;
+            return (
+              <button
+                key={mode}
+                type="button"
+                onClick={(e) => {
+                  onSelectOsMode(mode);
+                  if (e.detail > 0) e.currentTarget.blur();
+                }}
+                aria-pressed={selected}
+                className="relative cursor-pointer rounded-md px-2.5 py-1.5 text-[12px] font-medium whitespace-nowrap transition-colors"
+                style={{
+                  color: selected ? 'var(--ink-primary)' : 'var(--ink-secondary)',
+                }}
+              >
+                {selected && (
+                  <motion.span
+                    layoutId="os-pill"
+                    transition={SPRING_PILL}
+                    className="absolute inset-0 rounded-md border"
+                    style={{
+                      backgroundColor: 'var(--bg-elevated)',
+                      borderColor: 'var(--border-strong)',
+                    }}
+                  />
+                )}
+                <span className="relative z-10">{mode === 'windows' ? 'Win' : 'Mac'}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Primary Export TXT + Secondary Reset */}
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={(e) => {
+              onExport('txt');
+              if (e.detail > 0) e.currentTarget.blur();
+            }}
+            className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg px-3.5 text-[12px] font-medium whitespace-nowrap transition-colors duration-150 active:scale-[0.98]"
+            style={{
+              backgroundColor: 'var(--signal)',
+              color: 'var(--signal-ink)',
+            }}
+          >
+            <DownloadSimpleIcon size={15} weight="bold" aria-hidden="true" />
+            <span>Export report</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={(e) => {
+              onReset();
+              if (e.detail > 0) e.currentTarget.blur();
+            }}
+            disabled={!hasEvents}
+            className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-[12px] font-medium whitespace-nowrap transition-colors duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
+            style={{
+              backgroundColor: 'var(--bg-elevated)',
+              borderColor: 'var(--border-strong)',
+              color: 'var(--ink-primary)',
+            }}
+          >
+            <ArrowCounterClockwiseIcon size={14} weight="regular" aria-hidden="true" />
+            <span>Reset</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

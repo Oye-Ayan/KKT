@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var stored = localStorage.getItem('color-scheme');
+        if (stored === 'light' || stored === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = stored;
+          document.documentElement.dataset.theme = stored;
+        }
+      } catch (e) {}
+    </script>
+    <meta name="theme-color" content="#ECEEF1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B0D10" media="(prefers-color-scheme: dark)" />
+    <meta name="author" content="Ayan Khan" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+
+    <title>KKT — Online Keyboard Key Tester &amp; Switch Diagnostic Bench</title>
+    <meta
+      name="description"
+      content="Test every physical key on your mechanical or laptop keyboard directly in the browser. Verify 100%, TKL, 75%, and 60% layouts, N-Key Rollover, hold latency, and switch chatter with portable TXT, JSON, and CSV reports."
+    />
+    <link rel="canonical" href="https://oye-ayan.github.io/KKT/" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="manifest" href="./site.webmanifest" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="KKT" />
+    <meta property="og:title" content="KKT — Keyboard Key Tester &amp; Switch Diagnostic Bench" />
+    <meta
+      property="og:description"
+      content="Precision browser-based keyboard switch tester with Full-Size, TKL, 75%, and 60% ANSI layouts, N-Key Rollover, chatter detection, and instant diagnostic report exports."
+    />
+    <meta property="og:url" content="https://oye-ayan.github.io/KKT/" />
+    <meta property="og:image" content="https://oye-ayan.github.io/KKT/og-banner.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="KKT machined anodized aluminum keyboard switch diagnostic instrument with International Orange Escape key" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="KKT — Keyboard Key Tester &amp; Switch Diagnostic Bench" />
+    <meta
+      name="twitter:description"
+      content="Verify every physical keyboard switch, peak N-Key Rollover, hold latency, and bounce chatter locally in your browser."
+    />
+    <meta name="twitter:image" content="https://oye-ayan.github.io/KKT/og-banner.png" />
+
+    <!-- Structured Data (Schema.org WebApplication) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "KKT — Keyboard Key Tester",
+        "alternateName": "KKT",
+        "url": "https://oye-ayan.github.io/KKT/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Modern Web Browser)",
+        "browserRequirements": "Requires JavaScript",
+        "description": "Client-side hardware diagnostic bench for testing physical keyboard switches across Full-Size (104), TKL (87), 75%, and 60% layouts with N-Key Rollover tracking, hold duration measurement, switch chatter detection, and TXT/JSON/CSV report export.",
+        "image": "https://oye-ayan.github.io/KKT/og-banner.png",
+        "author": {
+          "@type": "Person",
+          "name": "Ayan Khan",
+          "url": "https://github.com/Oye-Ayan"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Full-Size 104, Tenkeyless 87, Compact 75%, and Minimal 60% ANSI layouts",
+          "Windows and macOS keycap legend toggle",
+          "Real-time N-Key Rollover simultaneous key counter",
+          "Mechanical switch chatter (<50 ms bounce) and hold duration telemetry",
+          "Offline client-side TXT, JSON, and CSV session report export"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

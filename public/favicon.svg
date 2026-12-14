@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <style>
+    .shell { fill: #f6f7f9; stroke: #cfd5df; }
+    .cap { fill: #e6e9ee; stroke: #d4d9e2; }
+    .glyph { stroke: #111317; }
+    .signal { fill: #e04d19; }
+    @media (prefers-color-scheme: dark) {
+      .shell { fill: #161a21; stroke: #313845; }
+      .cap { fill: #222730; stroke: #2e3542; }
+      .glyph { stroke: #f2f4f8; }
+      .signal { fill: #f05a24; }
+    }
+  </style>
+  <rect class="shell" x="1" y="1" width="30" height="30" rx="7.5" stroke-width="1.25"/>
+  <rect class="cap" x="4.5" y="4" width="23" height="21.5" rx="4.5" stroke-width="1"/>
+  <path class="glyph" d="M11 10.5V19.5M11 15.2L16.2 10.5M13.4 13.2L17 19.5" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="signal" cx="22" cy="18.2" r="2.3"/>
+</svg>

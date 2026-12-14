@@ -1,0 +1,307 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   KKT — Dual Studio Hardware Design System
+   Light: Cool Anodized Silver-Grey (Braun / Teenage Engineering)
+   Dark : Matte Obsidian Graphite Hardware Bench
+   Accent: Single calibrated International Orange (#E8531E / #F26430)
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* Modern Web Guidance: map <meta name="color-scheme"> back to CSS color-scheme */
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Surfaces (Light default — Cool Anodized Studio) */
+  --bg-canvas: #eceef1;
+  --bg-shell: #dfe3e8;
+  --bg-deck: #f6f7f9;
+  --bg-panel: #f9fafb;
+  --bg-elevated: #ffffff;
+  --bg-recessed: #e6e9ee;
+
+  /* Ink */
+  --ink-primary: #111317;
+  --ink-secondary: #4a515e;
+  --ink-muted: #646c7a;
+
+  /* Hairlines & Bevels */
+  --border-subtle: rgba(17, 19, 23, 0.09);
+  --border-strong: rgba(17, 19, 23, 0.16);
+  --bevel-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  --shadow-chassis: 0 24px 48px -20px rgba(17, 19, 23, 0.14), 0 4px 12px -4px rgba(17, 19, 23, 0.06);
+
+  /* Keycap Hardware Tokens */
+  --key-bg: #ffffff;
+  --key-bg-mod: #eef0f4;
+  --key-border: #cfd5df;
+  --key-skirt: #bcc4d0;
+  --key-ink: #14171c;
+  --key-sub: #646c7a;
+  --key-shadow: 0 2px 3px rgba(17, 19, 23, 0.07);
+
+  /* Single Calibrated Signal Accent (International Orange) */
+  --signal: #e04d19;
+  --signal-hover: #c94112;
+  --signal-skirt: #a6340c;
+  --signal-ink: #ffffff;
+  --signal-soft: rgba(224, 77, 25, 0.11);
+
+  /* Tested / Verified Switch State (Restrained Instrument Emerald) */
+  --verified-bg: #dff2ea;
+  --verified-border: #8ec9b2;
+  --verified-skirt: #6ab097;
+  --verified-ink: #0f523d;
+  --verified-dot: #12805c;
+
+  /* Chatter Diagnostic Alert (High-contrast Amber) */
+  --chatter-bg: #fef2d6;
+  --chatter-border: #e5a93c;
+  --chatter-skirt: #c78b20;
+  --chatter-ink: #7a4c06;
+  --chatter-dot: #d97706;
+}
+
+/* Dark Theme Token Set (follows OS preference unless pinned to light, or pinned to dark) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-canvas: #0b0d10;
+    --bg-shell: #111419;
+    --bg-deck: #161a21;
+    --bg-panel: #13171d;
+    --bg-elevated: #1b2029;
+    --bg-recessed: #0e1116;
+
+    --ink-primary: #f2f4f8;
+    --ink-secondary: #a1aab8;
+    --ink-muted: #828c9c;
+
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.15);
+    --bevel-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    --shadow-chassis: 0 32px 64px -24px rgba(0, 0, 0, 0.65), 0 6px 18px -6px rgba(0, 0, 0, 0.45);
+
+    --key-bg: #222730;
+    --key-bg-mod: #1a1f27;
+    --key-border: #313845;
+    --key-skirt: #0d1015;
+    --key-ink: #f1f4f8;
+    --key-sub: #8b95a5;
+    --key-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+
+    --signal: #f05a24;
+    --signal-hover: #ff6c36;
+    --signal-skirt: #9e3109;
+    --signal-ink: #ffffff;
+    --signal-soft: rgba(240, 90, 36, 0.16);
+
+    --verified-bg: #122922;
+    --verified-border: #245c49;
+    --verified-skirt: #0a1a15;
+    --verified-ink: #6ee7b7;
+    --verified-dot: #34d399;
+
+    --chatter-bg: #2d210b;
+    --chatter-border: #8a5e14;
+    --chatter-skirt: #1a1306;
+    --chatter-ink: #fcd34d;
+    --chatter-dot: #fbbf24;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg-canvas: #0b0d10;
+  --bg-shell: #111419;
+  --bg-deck: #161a21;
+  --bg-panel: #13171d;
+  --bg-elevated: #1b2029;
+  --bg-recessed: #0e1116;
+
+  --ink-primary: #f2f4f8;
+  --ink-secondary: #a1aab8;
+  --ink-muted: #828c9c;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --bevel-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --shadow-chassis: 0 32px 64px -24px rgba(0, 0, 0, 0.65), 0 6px 18px -6px rgba(0, 0, 0, 0.45);
+
+  --key-bg: #222730;
+  --key-bg-mod: #1a1f27;
+  --key-border: #313845;
+  --key-skirt: #0d1015;
+  --key-ink: #f1f4f8;
+  --key-sub: #8b95a5;
+  --key-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+
+  --signal: #f05a24;
+  --signal-hover: #ff6c36;
+  --signal-skirt: #9e3109;
+  --signal-ink: #ffffff;
+  --signal-soft: rgba(240, 90, 36, 0.16);
+
+  --verified-bg: #122922;
+  --verified-border: #245c49;
+  --verified-skirt: #0a1a15;
+  --verified-ink: #6ee7b7;
+  --verified-dot: #34d399;
+
+  --chatter-bg: #2d210b;
+  --chatter-border: #8a5e14;
+  --chatter-skirt: #1a1306;
+  --chatter-ink: #fcd34d;
+  --chatter-dot: #fbbf24;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100dvh;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+  }
+
+  code,
+  kbd,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  :where(a:any-link, button, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+}
+
+/* Precision micro-dot grid subtle workbench surface (fixed, zero scroll repaint cost) */
+.studio-grid-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(var(--border-subtle) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), transparent 72%);
+}
+
+/* Visually hidden utility (accessible to screen readers, visible on focus for skip links) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Container-driven keyboard chassis scaling so ANSI geometry NEVER overlaps */
+.keyboard-deck-container {
+  container-type: inline-size;
+}
+
+.keyboard-zones-grid {
+  --key-gap: clamp(3px, 0.45cqi, 6px);
+  --zone-gap: clamp(10px, 1.5cqi, 20px);
+  --key-h: clamp(36px, 4.1cqi, 52px);
+}
+
+@media (max-width: 899px) {
+  .keyboard-zones-grid {
+    --key-gap: 4px;
+    --zone-gap: 14px;
+    --key-h: 42px;
+  }
+}
+
+/* Physical sculpted keycap transitions (GPU transform + color only, zero layout shift) */
+.kkt-keycap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  min-height: var(--key-h);
+  border-radius: 7px;
+  border: 1px solid var(--key-border);
+  border-bottom-width: 3px;
+  border-bottom-color: var(--key-skirt);
+  background-color: var(--key-bg);
+  color: var(--key-ink);
+  box-shadow: var(--key-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition:
+    transform 95ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 110ms ease-out,
+    border-color 110ms ease-out,
+    color 110ms ease-out;
+  user-select: none;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.kkt-keycap[data-kind="modifier"],
+.kkt-keycap[data-kind="function"] {
+  background-color: var(--key-bg-mod);
+}
+
+.kkt-keycap[data-kind="accent"]:not([data-state="active"]):not([data-state="tested"]):not([data-state="chatter"]) {
+  border-color: color-mix(in srgb, var(--signal) 42%, var(--key-border));
+}
+
+.kkt-keycap[data-state="tested"] {
+  background-color: var(--verified-bg);
+  border-color: var(--verified-border);
+  border-bottom-color: var(--verified-skirt);
+  color: var(--verified-ink);
+}
+
+.kkt-keycap[data-state="chatter"] {
+  background-color: var(--chatter-bg);
+  border-color: var(--chatter-border);
+  border-bottom-color: var(--chatter-skirt);
+  color: var(--chatter-ink);
+}
+
+.kkt-keycap[data-state="active"] {
+  transform: translateY(2px);
+  border-bottom-width: 1px;
+  background-color: var(--signal);
+  border-color: var(--signal);
+  border-bottom-color: var(--signal-skirt);
+  color: var(--signal-ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kkt-keycap {
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
